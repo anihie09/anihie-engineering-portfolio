@@ -1760,8 +1760,8 @@
 
 	.word {
 		font-family: var(--font-display);
-		font-weight: 600;
-		letter-spacing: 0.12em;
+		font-weight: 500;
+		letter-spacing: 0.24em;
 		line-height: 1;
 	}
 

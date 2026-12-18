@@ -278,4 +278,44 @@
 		}
 	}
 
+
+	/* =====================================================
+	   PREMIUM PASS: quieter header, finer lines
+	   ===================================================== */
+
+	.panel {
+		border-color: rgba(255, 255, 255, 0.2);
+	}
+
+	.panel-head {
+		border-bottom-color: rgba(255, 255, 255, 0.1);
+	}
+
+	.panel-title {
+		font-size: 0.86rem;
+		font-weight: 600;
+		letter-spacing: 0.34em;
+		text-shadow: none;
+	}
+
+	.panel-index {
+		font-size: 0.55rem;
+	}
+
+	.head-rule {
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent);
+	}
+
+	.close {
+		width: 30px;
+		height: 30px;
+		border-color: rgba(255, 255, 255, 0.2);
+		border-radius: 50%;
+	}
+
+	.close span::before,
+	.close span::after {
+		width: 11px;
+		height: 1px;
+	}
 </style>

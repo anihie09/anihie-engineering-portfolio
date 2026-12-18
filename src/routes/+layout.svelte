@@ -148,6 +148,7 @@
 	:global(:root) {
 		--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 		--font-display: 'Chakra Petch', 'JetBrains Mono', system-ui, sans-serif;
+		--font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
 		/* theme: clean cyber white; red is only a tiny signal colour */
 		--accent: #fde6ee;

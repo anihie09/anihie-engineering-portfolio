@@ -238,4 +238,44 @@
 			animation: none;
 		}
 	}
+
+	/* =====================================================
+	   PREMIUM PASS: hairline frame, no glow
+	   ===================================================== */
+
+	.outline {
+		stroke: rgba(255, 255, 255, 0.28);
+		stroke-width: 1;
+	}
+
+	.corner {
+		stroke-width: 1.3;
+		filter: none;
+		animation: none;
+		opacity: 0.85;
+	}
+
+	.chamfer {
+		stroke-width: 1.1;
+		filter: none;
+		animation: none;
+		opacity: 0.6;
+	}
+
+	.pulse {
+		stroke-width: 1;
+		opacity: 0.7;
+		filter: none;
+	}
+
+	.tick {
+		stroke: rgba(255, 255, 255, 0.4);
+	}
+
+	.label,
+	.code {
+		font-size: 0.5rem;
+		font-weight: 500;
+		letter-spacing: 0.22em;
+	}
 </style>

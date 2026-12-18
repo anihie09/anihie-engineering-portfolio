@@ -1,28 +1,27 @@
 <script lang="ts">
-	import HudFrame from '$lib/HudFrame.svelte';
-	import SkillRadar from '$lib/SkillRadar.svelte';
+	import IdBadge from '$lib/IdBadge.svelte';
 
 	/* ---------------------------------------------------------
 	   CONTENT — edit the text here
 	   --------------------------------------------------------- */
 
+	// details list (label / value)
 	const facts = [
-		[
-			'STUDENT AT UNIVERSITY OF SOUTHERN CALIFORNIA',
-			'MAJOR : MECHANICAL ENGINEERING',
-			'YEAR : JUNIOR',
-			'AFFILIATIONS : ADVANCED ROBOTIC COMBAT, SOCIETY OF WOMEN ENGINEERS, COLLEGE TRACK'
-		],
-		['ORIGIN : OAKLAND', 'ETHNICITY : VIETNAMESE', 'SEX : F']
+		{ label: 'SCHOOL', value: 'University of Southern California' },
+		{ label: 'MAJOR', value: 'Mechanical Engineering' },
+		{ label: 'YEAR', value: 'Junior' },
+		{ label: 'AFFILIATIONS', value: 'Advanced Robotic Combat, Society of Women Engineers, College Track' },
+		{ label: 'ORIGIN', value: 'Oakland' },
+		{ label: 'ETHNICITY', value: 'Vietnamese' },
+		{ label: 'SEX', value: 'F' }
 	];
 
-	// level out of 10
-	const skills = [
-		{ label: 'COLLABORATION', level: 9 },
-		{ label: 'FOCUS', level: 9 },
-		{ label: 'CREATIVITY', level: 8 },
-		{ label: 'PROJECT MANAGEMENT', level: 7 },
-		{ label: 'OVERTHINKING', level: 10 }
+	// what the ID card shows
+	const badgeFields = [
+		{ label: 'NAME', value: 'Ani Le' },
+		{ label: 'MAJOR', value: 'Mechanical Engineering' },
+		{ label: 'YEAR', value: 'Junior · USC' },
+		{ label: 'ORIGIN', value: 'Oakland' }
 	];
 
 	// introduction (each string is a paragraph)
@@ -31,164 +30,56 @@
 		'She prefers exploring new terrains with a team that allows room for collaboration, creativity and connections that will last after projects.'
 	];
 
-	// photos in the lower-right collage
-	const collage = [
-		{ src: '/IMG_3507.jpeg', title: 'PIC_01', pos: '50% 30%' },
-		{ src: '/IMG_5038.jpeg', title: 'PIC_02', pos: '78% 40%' },
-		{ src: '/IMG_8729.jpeg', title: 'PIC_03', pos: '50% 20%' }
-	];
-
-	let skillsInView = $state(false);
-
-	/* start the skill bars when they scroll into view */
-	function reveal(node: HTMLElement, onShow?: () => void) {
-		const io = new IntersectionObserver(
-			([entry]) => {
-				if (entry.isIntersecting) {
-					node.classList.add('in-view');
-					onShow?.();
-					io.disconnect();
-				}
-			},
-			{ threshold: 0.35 }
-		);
-
-		io.observe(node);
-		return { destroy: () => io.disconnect() };
-	}
 </script>
 
 <div class="about-page">
-	<div class="about">
-		<!-- =================================================
-		     HERO
-		     ================================================= -->
+	<!-- =================================================
+	     HERO: ID badges + profile
+	     ================================================= -->
 
-		<section class="hero">
-			<div class="face">
-				<HudFrame
-					label="ANI_LE.JPG"
-					code="SUBJECT / 01"
-					cut={22}
-				>
-					<img
-						src="/about-photo.png"
-						alt="Ani Le"
-					/>
-					<div class="face-caption">MECHANICAL ENGINEERING | ROBOTICS</div>
-				</HudFrame>
-			</div>
+	<section class="hero">
+		<div class="badge-col">
+			<IdBadge
+				photo="/about-photo.png"
+				photoPosition="48% 22%"
+				fields={badgeFields}
+			/>
+		</div>
 
-			<div class="facts">
-				{#each facts as group, g}
-					<ul class:spaced={g > 0}>
-						{#each group as line, i}
-							<li style="--i: {facts.slice(0, g).flat().length + i}; --chars: {line.length + 2};">
-								<span class="caret-mark">&gt;</span>
-								{line}
-							</li>
-						{/each}
-					</ul>
-				{/each}
+		<div class="profile">
+			<p class="kicker"><span class="dot"></span>PROFILE</p>
 
-				<span
-					class="cursor"
-					aria-hidden="true"
-				></span>
-
-				<div
-					class="skills"
-					use:reveal={() => (skillsInView = true)}
-				>
-					<span class="sk-corner tl" aria-hidden="true"></span>
-					<span class="sk-corner tr" aria-hidden="true"></span>
-					<span class="sk-corner bl" aria-hidden="true"></span>
-					<span class="sk-corner br" aria-hidden="true"></span>
-
-					<div class="skills-head">
-						<span class="head-title">SKILLS</span>
-						<span class="skills-code">LVL / 10</span>
-					</div>
-
-					<div class="radar-wrap">
-						<SkillRadar
-							{skills}
-							active={skillsInView}
-						/>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- =================================================
-		     INTRODUCTION / COLLAGE
-		     ================================================= -->
-
-		<section class="lower">
-			<div
-				class="intro"
-				use:reveal
-			>
-				<span class="sk-corner tl" aria-hidden="true"></span>
-				<span class="sk-corner tr" aria-hidden="true"></span>
-				<span class="sk-corner bl" aria-hidden="true"></span>
-				<span class="sk-corner br" aria-hidden="true"></span>
-
-				<div class="skills-head">
-					<span class="head-title">INTRODUCTION</span>
-					<span class="skills-code">README.TXT</span>
-				</div>
-
+			<div class="intro">
 				{#each intro as paragraph, n}
 					<p style="--p: {n};">{paragraph}</p>
 				{/each}
 			</div>
 
-			<div
-				class="collage"
-				aria-label="Photos"
-			>
-				{#each collage as photo, n}
-					<div class="collage-item c{n + 1}">
-						<HudFrame label={photo.title}>
-							<img
-								src={photo.src}
-								alt=""
-								style="object-position: {photo.pos};"
-							/>
-						</HudFrame>
+			<dl class="facts">
+				{#each facts as f, i}
+					<div
+						class="fact"
+						style="--i: {i};"
+					>
+						<dt>{f.label}</dt>
+						<dd>{f.value}</dd>
 					</div>
 				{/each}
-			</div>
-		</section>
-	</div>
+			</dl>
+		</div>
+	</section>
 </div>
 
 <style>
 	.about-page {
-		--pink: #f1f1f1;
-		--pink-bright: #f6f6f6;
-		--light: #ffffff;
-
 		box-sizing: border-box;
 
-		padding: 28px clamp(20px, 3vw, 40px) 56px;
-
-		color: var(--light);
-
-		font-family: var(--font-mono);
-	}
-
-	.about {
-		width: 100%;
+		max-width: 980px;
 		margin: 0 auto;
-	}
+		padding: clamp(28px, 4vh, 44px) clamp(24px, 4vw, 56px) 64px;
 
-	img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
+		color: #f3eef1;
+		font-family: var(--font-body);
 	}
 
 	/* =====================================================
@@ -197,264 +88,100 @@
 
 	.hero {
 		display: grid;
-		grid-template-columns: 0.8fr 1.2fr;
-		gap: clamp(24px, 3.5vw, 56px);
-		align-items: stretch;
-
-		/* fills the first screen, like the reference */
-		height: clamp(400px, calc(100vh - 240px), 640px);
+		grid-template-columns: auto 1fr;
+		gap: clamp(32px, 5vw, 64px);
+		align-items: start;
 	}
 
-	.face {
-		align-self: stretch;
-
-		height: 100%;
-		min-height: 0;
-
-		opacity: 0;
-		animation: pop-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+	.badge-col {
+		width: 340px;
 	}
 
-	.face-caption {
-		position: absolute;
-		left: 0;
-		right: 0;
-		top: 0;
+	.profile {
+		padding-top: 44px;
 
-		padding: 10px 12px;
-
-		background: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent);
-
-		font-size: 0.6rem;
-		font-weight: 700;
-		letter-spacing: 0.18em;
-		text-align: center;
-
-		color: #fff;
+		animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
 	}
 
-	.facts {
-		position: relative;
-
-		display: flex;
-		flex-direction: column;
-
-		min-height: 0;
-		padding-top: 0;
-
-		/* first line's cap height sits on the photo's top edge */
-		margin-top: -0.4em;
-	}
-
-	.facts ul {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.facts ul.spaced {
-		margin-top: clamp(14px, 2.4vh, 24px);
-	}
-
-	.facts li {
-		font-size: clamp(0.72rem, 0.92vw, 0.9rem);
-		line-height: 1.75;
-		letter-spacing: 0.02em;
-
-		color: #ffffff;
-
-		/* typed out one line after another */
-		clip-path: inset(0 100% 0 0);
-		animation: type calc(var(--chars) * 0.028s) steps(var(--chars), end)
-			calc(0.5s + var(--i) * 0.42s) forwards;
-	}
-
-	.caret-mark {
-		color: var(--hot-red);
-		text-shadow: 0 0 8px var(--hot-red-glow);
-	}
-
-	.cursor {
-		display: inline-block;
-
-		width: 0.55em;
-		height: 1em;
-		margin-top: 4px;
-
-		background: var(--strawberry);
-		box-shadow: 0 0 8px rgba(255, 51, 71, 0.6);
-
-		animation: blink 1s steps(2, start) infinite;
-	}
-
-	/* =====================================================
-	   LOWER
-	   ===================================================== */
-
-	.lower {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: clamp(24px, 3.5vw, 56px);
-		align-items: stretch;
-
-		margin-top: clamp(48px, 8vh, 80px);
-	}
-
-	/* ---------- skill bars (horizontal) ---------- */
-
-	.skills {
-		position: relative;
-
-		margin-top: auto;
-		padding: 0 16px 14px;
-
-		border: 1px solid rgba(241, 241, 241, 0.3);
-		background: linear-gradient(180deg, rgba(241, 241, 241, 0.06), rgba(0, 0, 0, 0.2));
-	}
-
-	/* bracket corners with + marks */
-	.sk-corner {
-		position: absolute;
-
-		width: 12px;
-		height: 12px;
-
-		border-color: #ffffff;
-		border-style: solid;
-		border-width: 0;
-	}
-
-	.sk-corner::after {
-		content: '+';
-		position: absolute;
-
-		font-size: 10px;
-		line-height: 1;
-		color: var(--hot-red);
-	}
-
-	.sk-corner.tl { left: -6px; top: -6px; border-left-width: 2px; border-top-width: 2px; }
-	.sk-corner.tr { right: -6px; top: -6px; border-right-width: 2px; border-top-width: 2px; }
-	.sk-corner.bl { left: -6px; bottom: -6px; border-left-width: 2px; border-bottom-width: 2px; }
-	.sk-corner.br { right: -6px; bottom: -6px; border-right-width: 2px; border-bottom-width: 2px; }
-
-	.sk-corner.tl::after { left: 8px; top: 6px; }
-	.sk-corner.tr::after { right: 8px; top: 6px; }
-	.sk-corner.bl::after { left: 8px; bottom: 6px; }
-	.sk-corner.br::after { right: 8px; bottom: 6px; }
-
-	.skills-head {
+	.kicker {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		gap: 10px;
 
-		margin: 12px -6px 12px;
-		padding: 5px 10px;
+		margin: 0 0 18px;
 
-		background: rgba(241, 241, 241, 0.08);
-		border-left: 3px solid var(--strawberry);
+		font-family: var(--font-mono);
+		font-size: 10px;
+		letter-spacing: 0.32em;
 
-		font-size: 0.72rem;
-		font-weight: 700;
-		letter-spacing: 0.24em;
-
-		color: var(--pink-bright);
-	}
-
-	.skills-code {
-		font-size: 0.55rem;
-		letter-spacing: 0.16em;
 		color: rgba(255, 255, 255, 0.55);
 	}
 
-	/* ---------- introduction ---------- */
+	.dot {
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
 
-	.intro {
-		position: relative;
-
-		padding: 0 22px 22px;
-
-		border: 1px solid rgba(241, 241, 241, 0.3);
-		background: linear-gradient(180deg, rgba(241, 241, 241, 0.06), rgba(0, 0, 0, 0.2));
-	}
-
-	.intro .skills-head {
-		margin: 14px -10px 18px;
+		background: var(--hot-red);
+		box-shadow: 0 0 8px var(--hot-red-glow);
 	}
 
 	.intro p {
-		margin: 0 0 16px;
+		margin: 0 0 12px;
 
-		font-size: clamp(0.78rem, 0.95vw, 0.92rem);
-		line-height: 1.85;
-		letter-spacing: 0.02em;
+		font-size: 14px;
+		line-height: 1.75;
+		letter-spacing: 0.005em;
 
-		color: rgba(255, 255, 255, 0.9);
-
-		opacity: 0;
-		transform: translateY(6px);
-		transition:
-			opacity 600ms ease calc(0.2s + var(--p) * 0.25s),
-			transform 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--p) * 0.25s);
+		color: rgba(255, 255, 255, 0.82);
 	}
 
-	.intro p:last-child {
-		margin-bottom: 0;
+	.intro p:first-child {
+		font-size: 16px;
+		line-height: 1.6;
+		color: #ffffff;
 	}
 
-	:global(.in-view) .intro p,
-	.intro:global(.in-view) p {
-		opacity: 1;
-		transform: none;
+	/* label / value rows */
+	.facts {
+		margin: 24px 0 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 	}
 
-	/* ---------- collage (straight, no hover) ---------- */
-
-	.collage {
+	.fact {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		grid-template-rows: repeat(2, minmax(0, 1fr));
-		gap: 24px;
+		grid-template-columns: 118px 1fr;
+		align-items: baseline;
+		gap: 12px;
 
-		height: clamp(380px, 36vw, 460px);
+		padding: 9px 0;
+
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+		animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.4s + var(--i) * 0.05s) both;
 	}
 
-	.collage-item {
-		position: relative;
-		min-height: 0;
+	.fact dt {
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: 0.26em;
+
+		color: rgba(255, 255, 255, 0.42);
 	}
 
-	.c1 {
-		grid-column: 1;
-		grid-row: 1 / 3;
+	.fact dd {
+		margin: 0;
+
+		font-size: 13px;
+		line-height: 1.45;
+
+		color: rgba(255, 255, 255, 0.92);
 	}
 
-	.c2 {
-		grid-column: 2;
-		grid-row: 1;
-	}
-
-	.c3 {
-		grid-column: 2;
-		grid-row: 2;
-	}
-
-	/* =====================================================
-	   ANIMATIONS
-	   ===================================================== */
-
-	@keyframes type {
-		to { clip-path: inset(0 0 0 0); }
-	}
-
-	@keyframes blink {
-		to { visibility: hidden; }
-	}
-
-	@keyframes pop-in {
+	@keyframes rise {
 		from {
 			opacity: 0;
-			transform: translateY(12px) scale(0.98);
+			transform: translateY(8px);
 		}
 
 		to {
@@ -463,85 +190,37 @@
 		}
 	}
 
-	@keyframes edge-pulse {
-		0%,
-		100% { box-shadow: 0 0 6px rgba(241, 241, 241, 0.5); }
-		50% { box-shadow: 0 0 14px rgba(232, 19, 95, 0.8); background: var(--petal-rouge); border-color: var(--petal-rouge); }
-	}
-
 	/* =====================================================
 	   RESPONSIVE
 	   ===================================================== */
 
-	@media (max-width: 860px) {
-		.hero,
-		.lower {
+	.hero > * {
+		min-width: 0;
+	}
+
+	@media (max-width: 900px) {
+		.hero {
 			grid-template-columns: 1fr;
 		}
 
-		.hero {
-			height: auto;
+		.badge-col {
+			width: auto;
 		}
 
-		.face {
-			width: min(380px, 100%);
-			height: auto;
-			aspect-ratio: 4 / 4.6;
-			justify-self: center;
+		.fact {
+			grid-template-columns: 96px 1fr;
 		}
 
-		.skills {
-			margin-top: 28px;
-		}
-
-		.collage {
-			height: 420px;
+		.profile {
+			padding-top: 8px;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.face,
-		.facts li {
+		.profile,
+		.fact {
 			animation: none;
-			opacity: 1;
-			clip-path: none;
 		}
 
-		.intro p {
-			transition: none;
-			opacity: 1;
-			transform: none;
-		}
-	}
-
-	/* display font for headings */
-	.skills-head {
-		font-family: var(--font-display);
-	}
-
-	/* the chart shrinks to fit, so the box still ends on the photo's bottom edge */
-	.skills {
-		display: flex;
-		flex-direction: column;
-		flex: 0 1 auto;
-		min-height: 0;
-	}
-
-	.radar-wrap {
-		flex: 1 1 auto;
-		height: clamp(150px, 30vh, 250px);
-		min-height: 130px;
-		margin-top: 2px;
-	}
-
-	/* section headings: same tech style, heavier than body text */
-	.head-title {
-		font-family: var(--font-display);
-		font-size: 0.9rem;
-		font-weight: 700;
-		letter-spacing: 0.22em;
-
-		color: #ffffff;
-		text-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
 	}
 </style>
