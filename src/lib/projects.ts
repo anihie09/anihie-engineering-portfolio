@@ -40,32 +40,34 @@ export const projects: Project[] = [
 	{
 		slug: 'nemesis',
 		title: 'NEMESIS',
-		tagline: "USC ARC's flagship autonomous heavyweight combat robot.",
-		role: 'Drivetrain Co-Lead · USC ARC',
+		tagline: "USC ARC's flagship heavyweight BattleBots robot.",
+		role: 'Drivetrain Co-Lead & Secretary · USC ARC',
 		year: '2026',
 		description:
-			"ARC's flagship, fully autonomous heavyweight: a 249 lb hammersaw with a 1-inch AR500 steel weapon and 3 neural networks driving its autonomy. Nemesis is the first collegiate robot to compete professionally in BattleBots and win by judges' decision. As drivetrain co-lead, I own the drivetrain from motor and gearbox selection through machining, assembly and testing.",
+			"ARC's flagship heavyweight: a 249.8 lb hammersaw built to compete professionally in BattleBots. As drivetrain co-lead, I work on the four-wheel drivetrain from gearing and analysis through machining, assembly and testing, and I help run the club as secretary.",
 		highlights: [
-			"Secured ARC's first official BattleBots victory: a judges' decision over 325 lb superheavyweight Witch Doctor at BattleBots: Proving Grounds 2026",
-			'Co-led drivetrain design for the 249 lb robot, integrating 2 TP Power 5680 brushless motors with gearboxes and testing wheel materials for speed, torque and impact durability',
-			"Delivered a full drivetrain and electronics redesign within weeks of the team's Pro League debut",
-			'Coordinated integration across 3 subteams (weapon, armor, electronics) to meet weight-class and competition requirements',
-			'Coordinate the PLANTS program, training 50 new members in CAD, soldering and engineering design'
+			'Co-lead the drivetrain for Nemesis Mk2, a four-wheel, 40 HP drivetrain; diagnosed the first version\'s top speed and wheel slip and helped regear it for more speed and better traction',
+			'Ran FEA on the redesigned aluminum bellypan and used IMU data to evaluate the robot\'s magnetic downforce',
+			'Designed wheel hubs in SolidWorks, programmed the CAM and machined them on a CNC mill, then cast urethane tires in 3D-printed molds',
+			'Helped secure ARC\'s first official BattleBots win, a judges\' decision over 325 lb superheavyweight Witch Doctor at Proving Grounds 2026, after a full drivetrain and electronics redesign',
+			'Coordinate the PLANTS program, training new members in CAD, soldering and engineering design'
 		],
 		tags: [
 			'Drivetrain Design',
-			'Motor & Gearbox Selection',
+			'Gear Ratio Selection',
 			'SolidWorks',
 			'CAD Design',
+			'Computer Aided Manufacturing (CAM)',
+			'CNC Machining',
+			'Ansys FEA',
+			'IMU Data Analysis',
 			'Part Drawings',
 			'Design for Excellence (DFX)',
-			'CNC Machining',
 			'Hydraulic Press Broaching',
 			'Waterjet Cutting',
 			'Lathe',
 			'Mill',
 			'Bandsaw',
-			'Hand Drill',
 			'VytaFlex Casting',
 			'Manufacturing Processes',
 			'Combat Robotics',
@@ -80,10 +82,27 @@ export const projects: Project[] = [
 				poster: '/projects/nemesis/hero-thumb.jpg',
 				alt: 'Nemesis trailer'
 			},
+			{
+				type: 'video',
+				src: '/projects/nemesis/arena-drive.mp4',
+				poster: '/projects/nemesis/arena-drive-poster.jpg',
+				alt: 'Nemesis driving in the BattleBots arena'
+			},
+			{
+				type: 'video',
+				src: '/projects/nemesis/drivetrain-test.mp4',
+				poster: '/projects/nemesis/drivetrain-test-poster.jpg',
+				alt: 'Drivetrain test on the bench with the wheels spinning'
+			},
+			img('nemesis', 'pit-drivetrain', 'Working on the drivetrain and wiring in the BattleBots pits'),
 			img('nemesis', 'hubs', 'Machined aluminum drivetrain hubs'),
+			img('nemesis', 'press', 'Pressing a part on the hydraulic press in the shop'),
 			img('nemesis', 'printed-parts', '3D-printed parts for Nemesis'),
 			img('nemesis', 'chassis', 'Nemesis chassis opened up during the build'),
+			img('nemesis', 'team-battlebots', 'USC ARC team with Nemesis on the BattleBots stage'),
+			img('nemesis', 'battlebots-stage', 'The BattleBots stage lit in purple'),
 			img('nemesis', 'plants-1', 'ARC members working at tables outdoors'),
+			img('nemesis', 'campus-night', 'ARC members gathered at the Viterbi tables in the evening'),
 			img('nemesis', 'plants-2', 'Group photo of ARC members')
 		]
 	},
@@ -94,27 +113,44 @@ export const projects: Project[] = [
 		role: 'Mechanical Engineering Intern · Bedrock Ocean Exploration',
 		year: '2025',
 		description:
-			'A manta ray–inspired robot built to locate disaster survivors in aquatic and debris-filled environments. I developed and tested its biomimetic propulsion, with compliant fins cast from silicone, and integrated its sensing hardware into the prototypes.',
+			'A manta ray–inspired robot built to find disaster survivors in aquatic and debris-filled environments. I designed and tested its flexible fin propulsion and helped integrate its sensing hardware. The spin-around and fin-stroke videos use a simplified model recreated from the CAD.',
 		highlights: [
-			'Developed and tested biomimetic fin propulsion for a manta ray–inspired search-and-rescue robot, casting compliant fins in silicone',
-			'Integrated 2 sensing modalities, thermal imaging and sonar, into robotic prototypes for real-time survivor identification in simulated disaster response',
-			'Supported autonomous navigation development for locating survivors in aquatic and debris-filled environments',
-			'Iterated on soft-robotics designs with cross-functional engineering teams, documenting performance metrics and improvements to agility and efficiency'
+			'Developed and tested biomimetic fin propulsion, designing flexible fins with a carbon fiber spar, TPU ribs and a cast silicone skin',
+			'Iterated the silicone wing molds until the castings came out free of air bubbles',
+			'Evaluated fin performance with Ansys fluid flow (CFD) simulations and water tests',
+			'Integrated thermal imaging and sonar into the prototypes for real-time survivor detection, working on a small cross-functional team',
+			'Supported autonomous navigation development and documented performance and design improvements'
 		],
 		tags: [
 			'Biomimetic Design',
 			'Soft Robotics',
 			'Silicone Casting',
+			'Mold Design',
+			'Carbon Fiber',
+			'TPU',
 			'CAD Design',
+			'Ansys CFD',
 			'Sensor Integration',
 			'Thermal Imaging',
 			'Sonar',
 			'Prototyping & Testing',
-			'Performance Documentation',
 			'Cross-functional Collaboration'
 		],
 		media: [
 			img('manta-ray', 'cad-full', 'CAD render of the manta ray drone with the body opened up'),
+			{
+				type: 'video',
+				src: '/projects/manta-ray/turntable.mp4',
+				poster: '/projects/manta-ray/turntable-poster.jpg',
+				alt: 'Spin-around of the manta ray robot model'
+			},
+			{
+				type: 'video',
+				src: '/projects/manta-ray/fin-simulation.mp4',
+				poster: '/projects/manta-ray/fin-simulation-poster.jpg',
+				alt: 'Kinematic simulation of the fins flapping in a travelling wave'
+			},
+			img('manta-ray', 'model', 'Model of the manta ray robot with translucent fins showing the ribs and spar'),
 			img('manta-ray', 'cad-fin', 'CAD render of a fin with internal ribs'),
 			img('manta-ray', 'cad-body', 'CAD section view of the body and its electronics'),
 			img('manta-ray', 'tank-test', 'Prototype being prepared for a water test'),
@@ -122,18 +158,55 @@ export const projects: Project[] = [
 		]
 	},
 	{
+		slug: 'dragonfly-drone',
+		title: 'Odonata EnviroScout',
+		tagline: 'Dragonfly-inspired drone for environmental surveys.',
+		role: 'Personal Project · Concept Design',
+		year: '2026',
+		description:
+			'A concept quadcopter for mapping vegetation health, canopy height and air quality. Its arms and propellers borrow their structure from dragonfly wings, and I kept only the features I could back with research and my own stiffness checks. Modeled parametrically in Python (CadQuery) with AI assistance and exported to SolidWorks.',
+		highlights: [
+			'Designed a quadcopter for environmental surveys, with a 420 mm motor diagonal, four 228 mm ducted propellers and a gimbal carrying multispectral, thermal and LiDAR sensors',
+			'Shaped each arm as a tapered V-section carbon fiber tube with dragonfly-wing venation: cells grow from root to tip, and solid veins act as crack stops',
+			'Added a nodus-inspired breakaway joint so each rotor can fold back on a side impact and spring back',
+			'Modeled propellers with a dragonfly-forewing outline and pleated blade sections, running in ducts with a 1.5 mm tip gap',
+			'Built a carbon-plate chassis with bolted arm sockets, a vibration-damped sensor gimbal and a quick-swap battery deck',
+			'Checked arm stiffness and resonance with a beam model built from the CAD, and dropped features that didn\'t earn their weight'
+		],
+		tags: [
+			'Biomimetic Design',
+			'Parametric CAD',
+			'CadQuery (Python)',
+			'SolidWorks',
+			'Propeller Design',
+			'Ducted Rotor Design',
+			'Structural Analysis',
+			'Carbon Fiber Design',
+			'Design for Manufacturing',
+			'Environmental Sensing'
+		],
+		media: [
+			img('dragonfly-drone', 'hero', 'Quadcopter with rose-pink ducts, a violet chassis and dark venated arms'),
+			img('dragonfly-drone', 'top', 'Top view of the drone with ducts and propellers hidden'),
+			img('dragonfly-drone', 'arm', 'Tapered V-section arm with graded Voronoi cells'),
+			img('dragonfly-drone', 'nodus', 'Close-up of the nodus breakaway joint with TPU bumpers'),
+			img('dragonfly-drone', 'propeller', 'Two-blade dragonfly-wing propeller with brown tip masses'),
+			img('dragonfly-drone', 'chassis', 'Carbon-plate chassis with arm sockets, strapped battery and damped gimbal')
+		]
+	},
+	{
 		slug: 'openarm-v1-casing',
 		title: 'OPENARM V1 Casing',
 		tagline: 'Bimanual robotic arms with real-time AI teleoperation.',
-		role: 'Hardware Engineering Intern · DeepAware AI',
+		role: 'Hardware Engineering Intern · DeepAware AI (YC)',
 		year: '2026',
 		description:
-			'At Robotics Center of Silicon Valley, I assembled, calibrated and deployed OpenArm V1 and V2 bimanual robotic arms for enterprise customers, and developed teleoperation between leader and follower arms with AI-driven control.',
+			'At DeepAware AI, I assembled, calibrated and deployed OpenArm bimanual robotic arms for customers, and developed teleoperation between leader and follower arms with AI-driven control.',
 		highlights: [
-			'Assembled, calibrated and deployed 2 generations of OpenArm (V1 and V2) bimanual robotic arms for enterprise customers',
-			'Developed leader–follower teleoperation integrating AI-driven control for precise, real-time operation',
-			'Served as technical liaison between vendors and customers, translating requirements into final builds and resolving design constraints',
-			"Presented OpenArm's AI-powered teleoperation architecture to robotics and AI startups at a Bay Area data summit"
+			'Assembled, calibrated and deployed OpenArm robotic arms across two hardware generations (V1 and V2), working through design constraints so builds met customer specs',
+			'Developed real-time teleoperation between leader and follower arms with AI-driven control, supporting customer demos and setups',
+			'Served as the technical link between vendors and customers, translating requirements into build specifications',
+			'Presented OpenArm\'s teleoperation architecture to robotics and AI startups at a Bay Area data summit'
 		],
 		tags: [
 			'Robotic Arm Assembly',
@@ -154,21 +227,30 @@ export const projects: Project[] = [
 				alt: 'OpenArm bimanual arms moving on a stand'
 			},
 			img('openarm', 'cad', 'OpenArm CAD model open in a viewer'),
-			img('openarm', 'teleop-camera', 'Teleoperation camera view on a laptop')
+			img('openarm', 'teleop-camera', 'Teleoperation camera view on a laptop'),
+			img('openarm', 'arm-unboxing', 'Robotic arm joints and controller unpacked from a shipping box'),
+			img('openarm', 'arm-case', 'Robotic arm packed in foam inside a hard case'),
+			{
+				type: 'video',
+				src: '/projects/openarm/quadruped-demo.mp4',
+				poster: '/projects/openarm/quadruped-demo-poster.jpg',
+				alt: 'Quadruped robot walking during a demo'
+			}
 		]
 	},
 	{
 		slug: 'ev-battery-jig',
 		title: 'Transportable EV Battery Jig',
-		tagline: 'Portable test jig and enclosure for semi-automated testing.',
+		tagline: 'Portable test jig and enclosure for EV battery testing.',
 		role: 'Hardware Engineer Intern · Liminal Insights',
 		year: '2024',
 		description:
-			'Mechanical design, rapid prototyping and simulation for components and subassemblies used in semi-automated processes, followed by build, assembly and testing for system validation.',
+			'Design, build and validation of a transportable EV battery test jig: an aluminum test rig paired with a portable enclosure for sensor panels and cabling, used in semi-automated testing.',
 		highlights: [
-			'Performed mechanical design, rapid prototyping and simulation for components and subassemblies in semi-automated processes',
-			'Built, assembled and tested the system, applying measurement variation analysis (ANOVA) and root cause analysis (RCA) to validate performance and drive process improvements',
-			'Applied Design for Excellence (DFX) and manufacturing best practices, supported by complete engineering documentation and file management'
+			'Designed and built two versions of a transportable EV battery test jig, refining the second with CAD, simulation, rapid prototyping and DFX',
+			'Ran a measurement repeatability study across battery cells, using ANOVA to separate cell-to-cell differences from measurement variation',
+			'Built and tested components for semi-automated processes, using root cause analysis to trace sources of variation',
+			'Documented designs and process improvements to support system validation'
 		],
 		tags: [
 			'Mechanical Design',
