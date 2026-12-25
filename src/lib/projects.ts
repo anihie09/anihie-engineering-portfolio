@@ -113,7 +113,7 @@ export const projects: Project[] = [
 		role: 'Mechanical Engineering Intern · Bedrock Ocean Exploration',
 		year: '2025',
 		description:
-			'A manta ray–inspired robot built to find disaster survivors in aquatic and debris-filled environments. I designed and tested its flexible fin propulsion and helped integrate its sensing hardware. The spin-around video uses a simplified model recreated from the CAD.',
+			'A manta ray–inspired robot built to find disaster survivors in aquatic and debris-filled environments. I designed and tested its flexible fin propulsion and helped integrate its sensing hardware.',
 		highlights: [
 			'Developed and tested biomimetic fin propulsion, designing flexible fins with a carbon fiber spar, TPU ribs and a cast silicone skin',
 			'Iterated the silicone wing molds until the castings came out free of air bubbles',
@@ -138,12 +138,6 @@ export const projects: Project[] = [
 		],
 		media: [
 			img('manta-ray', 'cad-full', 'CAD render of the manta ray drone with the body opened up'),
-			{
-				type: 'video',
-				src: '/projects/manta-ray/turntable.mp4',
-				poster: '/projects/manta-ray/turntable-poster.jpg',
-				alt: 'Spin-around of the manta ray robot model'
-			},
 			img('manta-ray', 'cad-fin', 'CAD render of a fin with internal ribs'),
 			img('manta-ray', 'cad-body', 'CAD section view of the body and its electronics'),
 			img('manta-ray', 'tank-test', 'Prototype being prepared for a water test'),
