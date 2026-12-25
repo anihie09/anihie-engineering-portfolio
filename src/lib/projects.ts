@@ -164,7 +164,7 @@ export const projects: Project[] = [
 		role: 'Personal Project · Concept Design',
 		year: '2026',
 		description:
-			'A concept quadcopter for mapping vegetation health, canopy height and air quality. Its arms and propellers borrow their structure from dragonfly wings, and I kept only the features I could back with research and my own stiffness checks. Modeled parametrically in Python (CadQuery) with AI assistance and exported to SolidWorks.',
+			'A concept quadcopter for mapping vegetation health, canopy height and air quality. Its arms and propellers borrow their structure from dragonfly wings, and I kept only the features I could back with research and my own stiffness checks.',
 		highlights: [
 			'Designed a quadcopter for environmental surveys, with a 420 mm motor diagonal, four 228 mm ducted propellers and a gimbal carrying multispectral, thermal and LiDAR sensors',
 			'Shaped each arm as a tapered V-section carbon fiber tube with dragonfly-wing venation: cells grow from root to tip, and solid veins act as crack stops',
@@ -177,7 +177,6 @@ export const projects: Project[] = [
 		tags: [
 			'Biomimetic Design',
 			'Parametric CAD',
-			'CadQuery (Python)',
 			'SolidWorks',
 			'Propeller Design',
 			'Ducted Rotor Design',
