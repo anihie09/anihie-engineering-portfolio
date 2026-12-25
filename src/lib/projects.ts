@@ -170,8 +170,9 @@ export const projects: Project[] = [
 			'Shaped each arm as a tapered V-section carbon fiber tube with dragonfly-wing venation: cells grow from root to tip, and solid veins act as crack stops',
 			'Added a nodus-inspired breakaway joint so each rotor can fold back on a side impact and spring back',
 			'Modeled propellers with a dragonfly-forewing outline and pleated blade sections, running in ducts with a 1.5 mm tip gap',
-			'Built a carbon-plate chassis with bolted arm sockets, a vibration-damped sensor gimbal and a quick-swap battery deck',
-			'Checked arm stiffness and resonance with a beam model built from the CAD, and dropped features that didn\'t earn their weight'
+			'Designed a full load path from motor to frame: each arm tip is pinned into a motor pod that carries the motor plate, and each root is pinned into a clamp block bolted between two carbon plates',
+			'Gave each duct a saddle on its arm and three wake struts to the motor pod, keeping every support clear of the spinning motor',
+			'Checked arm stiffness and resonance with a beam model built from the CAD, then ran a full-assembly check so every part is attached and nothing overlaps'
 		],
 		tags: [
 			'Biomimetic Design',
@@ -186,12 +187,10 @@ export const projects: Project[] = [
 			'Environmental Sensing'
 		],
 		media: [
-			img('dragonfly-drone', 'hero', 'Quadcopter with rose-pink ducts, a violet chassis and dark venated arms'),
-			img('dragonfly-drone', 'top', 'Top view of the drone with ducts and propellers hidden'),
-			img('dragonfly-drone', 'arm', 'Tapered V-section arm with graded Voronoi cells'),
-			img('dragonfly-drone', 'nodus', 'Close-up of the nodus breakaway joint with TPU bumpers'),
-			img('dragonfly-drone', 'propeller', 'Two-blade dragonfly-wing propeller with brown tip masses'),
-			img('dragonfly-drone', 'chassis', 'Carbon-plate chassis with arm sockets, strapped battery and damped gimbal')
+			img('dragonfly-drone', 'iso', 'SolidWorks view of the drone with rose-pink ducts, dragonfly-wing propellers and venated arms'),
+			img('dragonfly-drone', 'underside', 'Underside view showing the arm clamps, landing skids, sensor gimbal and air probe'),
+			img('dragonfly-drone', 'chassis', 'Close-up of the chassis with the strapped battery, arm clamp blocks and motor pods'),
+			img('dragonfly-drone', 'top', 'Top view of the drone with ducts, struts and arms')
 		]
 	},
 	{
