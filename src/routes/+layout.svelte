@@ -32,8 +32,12 @@
 	onMount(() => {
 		if (!booting) return;
 
+		// the frame and home screen hold their entrance until the fire burns through
+		document.documentElement.classList.add('booting');
+
 		const timer = window.setTimeout(() => {
 			bootExiting = true;
+			window.setTimeout(() => document.documentElement.classList.remove('booting'), 380);
 
 			window.setTimeout(() => {
 				booting = false;
@@ -43,6 +47,7 @@
 
 		return () => {
 			window.clearTimeout(timer);
+			document.documentElement.classList.remove('booting');
 		};
 	});
 

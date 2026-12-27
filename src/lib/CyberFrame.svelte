@@ -329,6 +329,11 @@
 			corner-glow 3.6s ease-in-out infinite;
 	}
 
+	/* hold the draw-in until the loading screen burns through (see +layout.svelte) */
+	:global(html.booting) .draw {
+		animation-play-state: paused;
+	}
+
 	@keyframes draw {
 		from { stroke-dashoffset: 100; }
 		to { stroke-dashoffset: 0; }
