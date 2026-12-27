@@ -153,12 +153,13 @@ export const projects: Project[] = [
 		description:
 			'A concept quadcopter for mapping vegetation health, canopy height and air quality. Its arms and propellers borrow their structure from dragonfly wings, and I kept only the features I could back with research and my own stiffness checks.',
 		highlights: [
-			'Designed a quadcopter for environmental surveys, with a 420 mm motor diagonal, four 228 mm ducted propellers and a gimbal carrying multispectral, thermal and LiDAR sensors',
+			'Designed a quadcopter for environmental surveys, with a 460 mm motor diagonal, four 9-inch ducted propellers on 2814 motors and a down-facing gimbal camera tucked under the nose',
 			'Shaped each arm as a tapered V-section carbon fiber tube with dragonfly-wing venation: cells grow from root to tip, and solid veins act as crack stops',
 			'Added a nodus-inspired breakaway joint so each rotor can fold back on a side impact and spring back',
 			'Modeled propellers with a dragonfly-forewing outline and pleated blade sections, running in ducts with a 1.5 mm tip gap',
-			'Designed a full load path from motor to frame: each arm tip is pinned into a motor pod that carries the motor plate, and each root is pinned into a clamp block bolted between two carbon plates',
-			'Gave each duct a saddle on its arm and three wake struts to the motor pod, keeping every support clear of the spinning motor',
+			'Designed a faceted, enclosed body split into a canopy and a tub, with a smoked sensor window, a front light bar and an air-sampler inlet set flush in the nose',
+			'Cut the fastener count from 117 to 53 with split arm clamps that two bolts squeeze shut, bonded motor plates and snap-on prop guards',
+			'Built a weight, thrust and flight-time budget from the CAD (about 2.2 kg, 3.3:1 thrust-to-weight, roughly 10 minutes of hover) and used it to size the battery, motors and chassis',
 			'Checked arm stiffness and resonance with a beam model built from the CAD, then ran a full-assembly check so every part is attached and nothing overlaps'
 		],
 		tags: [
@@ -170,13 +171,21 @@ export const projects: Project[] = [
 			'Structural Analysis',
 			'Carbon Fiber Design',
 			'Design for Manufacturing',
+			'Weight and Power Budgeting',
+			'Product Rendering',
 			'Environmental Sensing'
 		],
 		media: [
-			img('dragonfly-drone', 'iso', 'SolidWorks view of the drone with rose-pink ducts, dragonfly-wing propellers and venated arms'),
-			img('dragonfly-drone', 'underside', 'Underside view showing the arm clamps, landing skids, sensor gimbal and air probe'),
-			img('dragonfly-drone', 'chassis', 'Close-up of the chassis with the strapped battery, arm clamp blocks and motor pods'),
-			img('dragonfly-drone', 'top', 'Top view of the drone with ducts, struts and arms')
+			img('dragonfly-drone', 'hero', 'Rendered view of the drone with plum prop guards, burgundy dragonfly-wing propellers and venated carbon arms'),
+			{
+				type: 'video',
+				src: '/projects/dragonfly-drone/assembly.mp4',
+				poster: '/projects/dragonfly-drone/assembly-poster.jpg',
+				alt: 'Assembly animation that builds the drone from the frame plates up'
+			},
+			img('dragonfly-drone', 'nose', 'Close-up of the faceted nose with the light bar, sensor window and down-facing gimbal camera'),
+			img('dragonfly-drone', 'underside', 'Low view of the landing skids, down-facing gimbal camera and venated arms'),
+			img('dragonfly-drone', 'top', 'Top view showing the four ducts, venated arms and the GPS on the carbon top panel')
 		]
 	},
 	{
