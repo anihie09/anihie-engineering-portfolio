@@ -107,6 +107,51 @@ export const projects: Project[] = [
 		]
 	},
 	{
+		slug: 'dragonfly-drone',
+		title: 'Odonata EnviroScout',
+		tagline: 'Dragonfly-inspired drone for environmental surveys.',
+		role: 'Personal Project · Concept Design',
+		year: '2026',
+		description:
+			'A concept quadcopter for mapping vegetation health, canopy height and air quality. It flies on four iFlight XING 2814 1100KV brushless motors turning 9 \u00d7 4.7 in propellers inside ducts, and its arms and propellers borrow their structure from dragonfly wings. I kept only the features I could back with research and my own stiffness checks.',
+		highlights: [
+			'Designed a survey quadcopter with a 460 mm motor diagonal, four iFlight XING 2814 1100KV motors on HQProp 9 \u00d7 4.7 in propellers, and a Turnigy 4S 5000 mAh 40C battery',
+			'Chose ArduPilot avionics: a Matek H743-Slim V4 flight controller, a Skystars KO60II 60 A 4-in-1 ESC and a Holybro Micro M10 GPS set into a pocket on the carbon top panel',
+			'Shaped each arm as a tapered V-section carbon fiber tube, 30 to 15 mm deep with 1.0 mm walls and dragonfly-wing venation: cells grow from root to tip, and solid veins act as crack stops',
+			'Added a nodus-inspired breakaway joint with a TPU boot so each rotor can fold back on a side impact and spring back',
+			'Modeled 228 mm propellers with a dragonfly-forewing outline and pleated blade sections, running in PA6-CF prop guards with a 1.5 mm tip gap',
+			'Designed a faceted ASA body split into a canopy and a tub, with a smoked polycarbonate sensor window, a front LED light bar and an air-sampler inlet set flush in the nose',
+			'Cut the fastener count from 117 to 53 with PA6-CF split arm clamps that two M3 bolts squeeze shut, bonded carbon motor plates and snap-on prop guards',
+			'Built a weight, thrust and flight-time budget from the CAD (about 2.2 kg, 3.3:1 thrust-to-weight, roughly 10 minutes of hover) and used it to size the battery, motors and chassis',
+			'Checked arm stiffness and resonance with a beam model built from the CAD, then ran a full-assembly check so every part is attached and nothing overlaps'
+		],
+		tags: [
+			'Biomimetic Design',
+			'Parametric CAD',
+			'SolidWorks',
+			'Propeller Design',
+			'Ducted Rotor Design',
+			'Structural Analysis',
+			'Carbon Fiber Design',
+			'Design for Manufacturing',
+			'Weight and Power Budgeting',
+			'Product Rendering',
+			'Environmental Sensing'
+		],
+		media: [
+			img('dragonfly-drone', 'hero', 'Render of the drone with PA6-CF prop guards, dragonfly-wing propellers and venated carbon fiber arms'),
+			{
+				type: 'video',
+				src: '/projects/dragonfly-drone/assembly.mp4',
+				poster: '/projects/dragonfly-drone/assembly-poster.jpg',
+				alt: 'Assembly animation that builds the drone from the frame plates up'
+			},
+			img('dragonfly-drone', 'nose', 'Close-up of the faceted nose: front LED light bar, smoked sensor window over the stereo camera, and the down-facing multispectral gimbal camera'),
+			img('dragonfly-drone', 'underside', 'Low view of the carbon fiber landing skids, the gimbal camera and the iFlight XING 2814 motors'),
+			img('dragonfly-drone', 'top', 'Top view with the four prop guards, venated arms and the Holybro Micro M10 GPS on the carbon top panel')
+		]
+	},
+	{
 		slug: 'manta-ray-drone',
 		title: 'Underwater Manta Ray Drone',
 		tagline: 'Biomimetic manta-ray robot for underwater search and rescue.',
@@ -142,50 +187,6 @@ export const projects: Project[] = [
 			img('manta-ray', 'cad-body', 'CAD section view of the body and its electronics'),
 			img('manta-ray', 'tank-test', 'Prototype being prepared for a water test'),
 			img('manta-ray', 'silicone-pour', 'Pouring silicone into a fin mold')
-		]
-	},
-	{
-		slug: 'dragonfly-drone',
-		title: 'Odonata EnviroScout',
-		tagline: 'Dragonfly-inspired drone for environmental surveys.',
-		role: 'Personal Project · Concept Design',
-		year: '2026',
-		description:
-			'A concept quadcopter for mapping vegetation health, canopy height and air quality. Its arms and propellers borrow their structure from dragonfly wings, and I kept only the features I could back with research and my own stiffness checks.',
-		highlights: [
-			'Designed a quadcopter for environmental surveys, with a 460 mm motor diagonal, four 9-inch ducted propellers on 2814 motors and a down-facing gimbal camera tucked under the nose',
-			'Shaped each arm as a tapered V-section carbon fiber tube with dragonfly-wing venation: cells grow from root to tip, and solid veins act as crack stops',
-			'Added a nodus-inspired breakaway joint so each rotor can fold back on a side impact and spring back',
-			'Modeled propellers with a dragonfly-forewing outline and pleated blade sections, running in ducts with a 1.5 mm tip gap',
-			'Designed a faceted, enclosed body split into a canopy and a tub, with a smoked sensor window, a front light bar and an air-sampler inlet set flush in the nose',
-			'Cut the fastener count from 117 to 53 with split arm clamps that two bolts squeeze shut, bonded motor plates and snap-on prop guards',
-			'Built a weight, thrust and flight-time budget from the CAD (about 2.2 kg, 3.3:1 thrust-to-weight, roughly 10 minutes of hover) and used it to size the battery, motors and chassis',
-			'Checked arm stiffness and resonance with a beam model built from the CAD, then ran a full-assembly check so every part is attached and nothing overlaps'
-		],
-		tags: [
-			'Biomimetic Design',
-			'Parametric CAD',
-			'SolidWorks',
-			'Propeller Design',
-			'Ducted Rotor Design',
-			'Structural Analysis',
-			'Carbon Fiber Design',
-			'Design for Manufacturing',
-			'Weight and Power Budgeting',
-			'Product Rendering',
-			'Environmental Sensing'
-		],
-		media: [
-			img('dragonfly-drone', 'hero', 'Rendered view of the drone with plum prop guards, burgundy dragonfly-wing propellers and venated carbon arms'),
-			{
-				type: 'video',
-				src: '/projects/dragonfly-drone/assembly.mp4',
-				poster: '/projects/dragonfly-drone/assembly-poster.jpg',
-				alt: 'Assembly animation that builds the drone from the frame plates up'
-			},
-			img('dragonfly-drone', 'nose', 'Close-up of the faceted nose with the light bar, sensor window and down-facing gimbal camera'),
-			img('dragonfly-drone', 'underside', 'Low view of the landing skids, down-facing gimbal camera and venated arms'),
-			img('dragonfly-drone', 'top', 'Top view showing the four ducts, venated arms and the GPS on the carbon top panel')
 		]
 	},
 	{
@@ -265,29 +266,6 @@ export const projects: Project[] = [
 			img('ev-battery-jig', 'test-rig-top', 'Test rig seen from above'),
 			img('ev-battery-jig', 'wiring', 'Cable routing inside the enclosure'),
 			img('ev-battery-jig', 'sensor-panel', 'Sensor panel with connectors attached')
-		]
-	},
-	{
-		slug: 'taiyaki-lamp',
-		title: 'Taiyaki Lamp',
-		tagline: 'My first 3D modeling project: a fish-shaped light.',
-		role: '3D Modeling',
-		year: '',
-		description:
-			'A taiyaki-shaped lamp, modeled in CAD and built into working lights.',
-		highlights: [
-			'Modeled the complete lamp form in CAD, including the body, fin and surface detailing',
-			'Took the design from CAD model to working, illuminated prototypes'
-		],
-		tags: [
-			'3D Modeling',
-			'CAD Design',
-			'Product Design',
-			'Prototyping'
-		],
-		media: [
-			img('taiyaki', 'lamps', 'Two lit taiyaki-shaped lamps'),
-			img('taiyaki', 'cad', 'CAD model of the taiyaki lamp')
 		]
 	}
 ];

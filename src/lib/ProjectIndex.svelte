@@ -32,6 +32,12 @@
 
 	const thumbOf = (m: Media) => (m.type === 'image' ? m.thumb : m.poster);
 
+	/* numbers (with their units) are drawn in the accent colour, e.g. "460 mm", "3.3:1", "117" */
+	const NUM =
+		/(?<![A-Za-z0-9.$-])(\$?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:\s?[\u00d7x]\s?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)*(?::1)?(?:\s?(?:mm|cm|km|kg|mAh|Wh|KV|Hz|psi|lbs?|-?inch|in|%|\u00b0C?|A|V|W|S|C|g|m|s|min|minutes|hours|ft|k|x))?)(?![A-Za-z0-9-])/g;
+	const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	const markNumbers = (t: string) => esc(t).replace(NUM, '<span class="num">$1</span>');
+
 	let itemEls: HTMLButtonElement[] = $state([]);
 
 	function select(i: number, updateHash = false) {
@@ -273,13 +279,13 @@
 						</dl>
 
 						{#if current.description}
-							<p class="p-desc">{current.description}</p>
+							<p class="p-desc">{@html markNumbers(current.description)}</p>
 						{/if}
 
 						{#if current.highlights?.length}
 							<ul class="p-highlights">
 								{#each current.highlights as h}
-									<li><span aria-hidden="true">&gt;</span> {h}</li>
+									<li><span aria-hidden="true">&gt;</span> {@html markNumbers(h)}</li>
 								{/each}
 							</ul>
 						{/if}
@@ -829,6 +835,17 @@
 		color: var(--hot-red);
 	}
 
+	.p-desc :global(.num),
+	.p-highlights :global(.num) {
+		font-family: var(--font-mono);
+		font-weight: 500;
+		font-size: 0.94em;
+		letter-spacing: 0.01em;
+		white-space: nowrap;
+		color: var(--hot-red);
+		text-shadow: 0 0 10px var(--hot-red-glow);
+	}
+
 	.p-label {
 		margin: 6px 0 -4px;
 
@@ -985,9 +1002,10 @@
 
 	.p-tagline {
 		font-family: var(--font-body);
-		font-size: 13px;
-		letter-spacing: 0;
-		color: rgba(255, 255, 255, 0.7);
+		font-size: 14px;
+		letter-spacing: 0.02em;
+		color: var(--blush);
+		opacity: 0.85;
 	}
 
 	.p-meta {
@@ -1005,20 +1023,21 @@
 
 	.p-meta dd {
 		font-family: var(--font-body);
-		font-size: 13px;
-		letter-spacing: 0;
+		font-size: 14px;
+		letter-spacing: 0.02em;
 	}
 
 	.p-desc,
 	.p-highlights li {
 		font-family: var(--font-body);
-		font-size: 13.5px;
-		line-height: 1.7;
-		color: rgba(255, 255, 255, 0.82);
+		font-size: 14.5px;
+		line-height: 1.65;
+		letter-spacing: 0.01em;
+		color: rgba(255, 232, 242, 0.82);
 	}
 
 	.p-desc {
-		color: rgba(255, 255, 255, 0.92);
+		color: rgba(255, 240, 246, 0.94);
 	}
 
 	.p-tags li {
