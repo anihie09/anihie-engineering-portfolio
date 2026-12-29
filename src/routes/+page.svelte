@@ -1792,7 +1792,7 @@
 		color: var(--hot-red);
 		text-shadow:
 			0 0 10px var(--hot-red-glow),
-			0 0 24px rgba(255, 61, 138, 0.25),
+			0 0 24px rgba(228, 138, 169, 0.25),
 			0 2px 8px rgba(0, 0, 0, 0.8);
 	}
 
@@ -1924,9 +1924,9 @@
 	.navigation a:focus-visible {
 		background: linear-gradient(
 			100deg,
-			rgba(232, 19, 47, 0.18),
-			rgba(255, 42, 127, 0.12) 60%,
-			rgba(255, 90, 42, 0.06)
+			rgba(200, 32, 58, 0.18),
+			rgba(217, 122, 156, 0.12) 60%,
+			rgba(138, 26, 43, 0.06)
 		);
 	}
 
@@ -1950,8 +1950,8 @@
 		color: var(--blush);
 		background: none;
 		text-shadow:
-			0 0 6px rgba(255, 61, 138, 0.9),
-			0 0 16px rgba(232, 19, 47, 0.55);
+			0 0 6px rgba(228, 138, 169, 0.9),
+			0 0 16px rgba(200, 32, 58, 0.55);
 	}
 
 	.navigation a:hover .label,
@@ -1981,8 +1981,8 @@
 	.navigation a:focus-visible .sym-star {
 		fill: var(--hot-red);
 		filter:
-			drop-shadow(0 0 4px rgba(255, 61, 138, 1))
-			drop-shadow(0 0 10px rgba(255, 90, 42, 0.7));
+			drop-shadow(0 0 4px rgba(228, 138, 169, 1))
+			drop-shadow(0 0 10px rgba(138, 26, 43, 0.7));
 	}
 
 	@media (prefers-reduced-motion: reduce) {

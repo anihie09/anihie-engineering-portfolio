@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 
 	/*
-	 * Clean cursor follower: one thin ring that eases after the pointer.
+	 * Clean cursor follower: one thin rose ring that eases after the pointer
+ * and breathes slowly (on the home page it is the centre of the flare scope).
 	 * Grows and turns accent-red over anything clickable,
 	 * tightens on press, hides on touch screens.
 	 */
@@ -69,7 +70,7 @@
 	bind:this={ring}
 	aria-hidden="true"
 >
-	<span class="ring"></span>
+	<span class="breathe"><span class="ring"></span></span>
 </div>
 
 <style>
@@ -91,6 +92,25 @@
 		opacity: 1;
 	}
 
+	/* slow breathing, kept on a wrapper so it doesn't fight the hover/press scale */
+	.breathe {
+		position: absolute;
+		left: 0;
+		top: 0;
+
+		animation: breathe 3s ease-in-out infinite;
+	}
+
+	@keyframes breathe {
+		0%,
+		100% {
+			transform: scale(1);
+		}
+		50% {
+			transform: scale(1.08);
+		}
+	}
+
 	.ring {
 		position: absolute;
 		left: 0;
@@ -99,7 +119,7 @@
 		width: 30px;
 		height: 30px;
 
-		border: 1px solid rgba(255, 255, 255, 0.7);
+		border: 1px solid color-mix(in srgb, var(--petal-rouge, #d97a9c) 85%, transparent);
 		border-radius: 50%;
 
 		transform: translate(-50%, -50%) scale(1);
@@ -113,11 +133,17 @@
 	.cursor:global(.active) .ring {
 		transform: translate(-50%, -50%) scale(1.5);
 		border-color: var(--petal-rouge);
-		background: rgba(232, 19, 95, 0.08);
+		background: rgba(200, 32, 58, 0.08);
 	}
 
 	.cursor:global(.pressed) .ring {
 		transform: translate(-50%, -50%) scale(0.8);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.breathe {
+			animation: none;
+		}
 	}
 
 	@media (pointer: coarse) {

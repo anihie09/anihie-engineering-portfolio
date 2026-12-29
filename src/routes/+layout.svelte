@@ -96,7 +96,7 @@
 <svelte:head>
 	<meta
 		name="theme-color"
-		content="#000000"
+		content="#141117"
 	/>
 </svelte:head>
 
@@ -156,29 +156,35 @@
 		--font-body: 'Chakra Petch', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; /* body text in the HUD face */
 
 		/* theme: clean cyber white; red is only a tiny signal colour */
-		--accent: #fde6ee;
+		--accent: #efe2ec;
 		--accent-bright: #ffffff;
-		--accent-soft: rgba(253, 230, 238, 0.45);
-		--accent-glow: rgba(255, 205, 224, 0.55);
-		--signal: #e8132f;
+		--accent-soft: rgba(239, 226, 236, 0.45);
+		--accent-glow: rgba(229, 207, 224, 0.55);
+		--signal: #c8203a;
 
-		/* accent palette, from K/DA FIRESTARTER (accents only) */
-		--ember: #ff5a2a;        /* fire orange */
-		--strawberry: #e8132f;   /* crimson red */
-		--petal-rouge: #ff2a7f;  /* hot magenta-pink */
-		--rose-punch: #c2187a;   /* deep magenta */
-		--vintage-berry: #7a0a2c;
-		--vintage-grape: #2b0716;
-		--blush: #ffd9e6;        /* glowing title white */
-		--accent-grad: linear-gradient(90deg, #ff5a2a 0%, #e8132f 32%, #ff2a7f 68%, #ff9cc2 100%);
+		/* accent palette, from the spotlight stage reference */
+		--ember: #8a1a2b;        /* oxblood */
+		--strawberry: #c8203a;   /* stage crimson */
+		--petal-rouge: #d97a9c;  /* spotlight rose */
+		--rose-punch: #8e5a9a;   /* violet shadow */
+		--vintage-berry: #5a1f26;
+		--vintage-grape: #1d1520;
+		--blush: #efe2ec;        /* lilac pearl */
+		--accent-grad: linear-gradient(90deg, #8a1a2b 0%, #c8203a 32%, #d97a9c 68%, #e5cfe0 100%);
 
-		/* accented text: neon pink */
-		--hot-red: #ff3d8a;
-		--hot-red-glow: rgba(255, 61, 138, 0.55);
+		--lilac: #e5cfe0;        /* spotlight core */
+		--mauve: #a58fa7;
+		--chrome: #d9d6dc;       /* silver hardware */
+		--gunmetal: #26232b;
+		--void: #141117;
 
-		--hud-pink: #f1f1f1;
-		--hud-pink-soft: rgba(241, 241, 241, 0.55);
-		--hud-pink-faint: rgba(241, 241, 241, 0.2);
+		/* accented text: spotlight rose */
+		--hot-red: #e48aa9;
+		--hot-red-glow: rgba(228, 138, 169, 0.55);
+
+		--hud-pink: #ebdfe8;
+		--hud-pink-soft: rgba(235, 223, 232, 0.55);
+		--hud-pink-faint: rgba(235, 223, 232, 0.2);
 	}
 
 	:global(html),
@@ -187,7 +193,7 @@
 		padding: 0;
 		min-width: 100%;
 		min-height: 100%;
-		background: #070205;
+		background: #141117;
 		color: #fff;
 
 		font-family: var(--font-mono);
@@ -201,7 +207,7 @@
 		position: relative;
 		width: 100%;
 		min-height: 100vh;
-		background: #070205;
+		background: #141117;
 	}
 
 	/* =====================================================

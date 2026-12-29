@@ -4,7 +4,7 @@
 
 	/*
 	 * SIGNAL BOOT loading screen, in the K/DA FIRESTARTER palette
-	 * (hot pink / coral orange / crimson on near-black).
+	 * (spotlight rose / crimson / pink on near-black).
 	 * 1. boot     - a terminal boot log types out beside a live hex dump, an oscilloscope
 	 *               hunting for signal and a memory map that fills with progress;
 	 *               random one-frame glitch bursts tear the screen
@@ -144,7 +144,7 @@
 			const w = scope.width,
 				h = scope.height;
 			sctx.clearRect(0, 0, w, h);
-			sctx.strokeStyle = 'rgba(255, 42, 127, 0.14)';
+			sctx.strokeStyle = 'rgba(217, 122, 156, 0.14)';
 			sctx.lineWidth = 1;
 			for (let k = 1; k < 8; k++) {
 				sctx.beginPath();
@@ -169,7 +169,7 @@
 				if (x === 0) sctx.moveTo(x, py);
 				else sctx.lineTo(x, py);
 			}
-			sctx.strokeStyle = lock > 0.5 ? '#ff2a7f' : '#ff6a3d';
+			sctx.strokeStyle = lock > 0.5 ? '#d97a9c' : '#8a1a2b';
 			sctx.lineWidth = Math.max(1.5, w / 260);
 			sctx.shadowColor = sctx.strokeStyle;
 			sctx.shadowBlur = 8;
@@ -198,7 +198,7 @@
 			tctx.clearRect(0, 0, w, h);
 			if (amount <= 0) return;
 			const n = Math.round(4 + amount * 22);
-			const cols = ['255, 42, 127', '255, 106, 61', '232, 19, 47', '255, 220, 232'];
+			const cols = ['217, 122, 156', '138, 26, 43', '200, 32, 58', '239, 226, 236'];
 			for (let k = 0; k < n; k++) {
 				const by = Math.random() * h;
 				const bh = 1 + Math.random() * (Math.random() < 0.2 ? 26 : 5);
@@ -383,12 +383,12 @@
 
 <style>
 	.loading-screen {
-		--k-pink: #ff2a7f;
-		--k-hot: #ff1f6b;
-		--k-orange: #ff6a3d;
-		--k-crimson: #e8132f;
-		--k-blush: #ff9cc2;
-		--k-pale: #ffdce8;
+		--k-pink: #d97a9c;
+		--k-hot: #d97a9c;
+		--k-orange: #8a1a2b;
+		--k-crimson: #c8203a;
+		--k-blush: #e5cfe0;
+		--k-pale: #efe2ec;
 
 		position: fixed;
 		inset: 0;
@@ -411,16 +411,16 @@
 		position: absolute;
 		inset: 0;
 		background:
-			radial-gradient(90% 70% at 50% 50%, #14050d 0%, #070308 70%),
-			#070308;
+			radial-gradient(90% 70% at 50% 50%, #221a22 0%, #141117 70%),
+			#141117;
 		will-change: transform, clip-path;
 	}
 
 	/* colour split on everything while a burst runs */
 	.inner.burst {
 		text-shadow:
-			-2px 0 rgba(255, 106, 61, 0.85),
-			2px 0 rgba(255, 42, 127, 0.85);
+			-2px 0 rgba(138, 26, 43, 0.85),
+			2px 0 rgba(217, 122, 156, 0.85);
 		filter: saturate(1.4) contrast(1.1);
 	}
 
@@ -453,7 +453,7 @@
 		justify-content: space-between;
 		align-items: center;
 		padding-bottom: 10px;
-		border-bottom: 1px solid rgba(255, 42, 127, 0.25);
+		border-bottom: 1px solid rgba(217, 122, 156, 0.25);
 		font-size: 11px;
 		letter-spacing: 0.18em;
 	}
@@ -553,12 +553,12 @@
 
 	.st-ok {
 		color: var(--k-pink);
-		text-shadow: 0 0 8px rgba(255, 42, 127, 0.6);
+		text-shadow: 0 0 8px rgba(217, 122, 156, 0.6);
 	}
 
 	.st-warn {
 		color: var(--k-orange);
-		text-shadow: 0 0 8px rgba(255, 106, 61, 0.6);
+		text-shadow: 0 0 8px rgba(138, 26, 43, 0.6);
 	}
 
 	.st-x {
@@ -579,7 +579,7 @@
 
 	.line.pale .tx {
 		color: var(--k-pale);
-		text-shadow: 0 0 10px rgba(255, 42, 127, 0.7);
+		text-shadow: 0 0 10px rgba(217, 122, 156, 0.7);
 	}
 
 	.caret {
@@ -594,9 +594,9 @@
 	}
 
 	.box {
-		border: 1px solid rgba(255, 42, 127, 0.22);
+		border: 1px solid rgba(217, 122, 156, 0.22);
 		padding: 10px 12px 12px;
-		background: rgba(255, 42, 127, 0.025);
+		background: rgba(217, 122, 156, 0.025);
 		position: relative;
 	}
 
@@ -666,7 +666,7 @@
 
 	.cell.a {
 		background: var(--k-pink);
-		box-shadow: 0 0 6px rgba(255, 42, 127, 0.5);
+		box-shadow: 0 0 6px rgba(217, 122, 156, 0.5);
 	}
 
 	.cell.b {
@@ -720,21 +720,22 @@
 
 	.logo-wrap.on .main {
 		animation: logo-in 0.85s steps(1, end) both;
-		filter: drop-shadow(0 0 18px rgba(255, 42, 127, 0.45));
+		filter: drop-shadow(0 0 18px rgba(217, 122, 156, 0.45));
 	}
 
-	/* colour-split copies: orange and pink slices that jump, then settle */
+	/* colour-split copies: red and pink slices that jump, then settle
+	   (greyscale first, so every part of the logo lands on the same hue) */
 	.copy {
 		opacity: 0;
 		mix-blend-mode: screen;
 	}
 
 	.c1 {
-		filter: brightness(0.9) sepia(1) saturate(6) hue-rotate(-25deg);
+		filter: grayscale(1) brightness(0.5) sepia(1) saturate(9) hue-rotate(-46deg); /* red */
 	}
 
 	.c2 {
-		filter: brightness(1.1) sepia(1) saturate(8) hue-rotate(-70deg);
+		filter: grayscale(1) brightness(0.68) sepia(1) saturate(6) hue-rotate(-80deg); /* pink */
 	}
 
 	.logo-wrap.on .c1 {
@@ -762,7 +763,7 @@
 		font-size: 11px;
 		letter-spacing: 0.32em;
 		color: var(--k-pink);
-		text-shadow: 0 0 10px rgba(255, 42, 127, 0.6);
+		text-shadow: 0 0 10px rgba(217, 122, 156, 0.6);
 		opacity: 0;
 	}
 
@@ -781,7 +782,7 @@
 		align-items: center;
 		gap: 18px;
 		padding-top: 12px;
-		border-top: 1px solid rgba(255, 42, 127, 0.25);
+		border-top: 1px solid rgba(217, 122, 156, 0.25);
 		font-size: 11px;
 		letter-spacing: 0.18em;
 	}
@@ -810,7 +811,7 @@
 
 	.blocks span.on {
 		background: linear-gradient(90deg, var(--k-crimson), var(--k-pink));
-		box-shadow: 0 0 6px rgba(255, 42, 127, 0.5);
+		box-shadow: 0 0 6px rgba(217, 122, 156, 0.5);
 	}
 
 	.blocks span.on:nth-child(7n + 4) {
@@ -840,7 +841,7 @@
 		left: 0;
 		right: 0;
 		height: 140px;
-		background: linear-gradient(to bottom, transparent, rgba(255, 42, 127, 0.06), transparent);
+		background: linear-gradient(to bottom, transparent, rgba(217, 122, 156, 0.06), transparent);
 		animation: scan 2.6s linear infinite;
 	}
 
