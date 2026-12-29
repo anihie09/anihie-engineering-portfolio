@@ -156,31 +156,31 @@
 		--font-body: 'Chakra Petch', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; /* body text in the HUD face */
 
 		/* theme: clean cyber white; red is only a tiny signal colour */
-		--accent: #efe2ec;
+		--accent: #ffe6f2;
 		--accent-bright: #ffffff;
-		--accent-soft: rgba(239, 226, 236, 0.45);
-		--accent-glow: rgba(229, 207, 224, 0.55);
-		--signal: #c8203a;
+		--accent-soft: rgba(255, 230, 242, 0.45);
+		--accent-glow: rgba(255, 214, 236, 0.55);
+		--signal: #ff1f44;
 
 		/* accent palette, from the spotlight stage reference */
-		--ember: #8a1a2b;        /* oxblood */
-		--strawberry: #c8203a;   /* stage crimson */
-		--petal-rouge: #d97a9c;  /* spotlight rose */
-		--rose-punch: #8e5a9a;   /* violet shadow */
-		--vintage-berry: #5a1f26;
+		--ember: #b3122e;        /* oxblood */
+		--strawberry: #ff1f44;   /* stage crimson */
+		--petal-rouge: #ff6fa3;  /* spotlight rose */
+		--rose-punch: #b45cc8;   /* violet shadow */
+		--vintage-berry: #7a1424;
 		--vintage-grape: #1d1520;
-		--blush: #efe2ec;        /* lilac pearl */
-		--accent-grad: linear-gradient(90deg, #8a1a2b 0%, #c8203a 32%, #d97a9c 68%, #e5cfe0 100%);
+		--blush: #ffe6f2;        /* lilac pearl */
+		--accent-grad: linear-gradient(90deg, #b3122e 0%, #ff1f44 32%, #ff6fa3 68%, #ffd6ec 100%);
 
-		--lilac: #e5cfe0;        /* spotlight core */
-		--mauve: #a58fa7;
+		--lilac: #ffd6ec;        /* spotlight core */
+		--mauve: #cf9fd0;
 		--chrome: #d9d6dc;       /* silver hardware */
 		--gunmetal: #26232b;
 		--void: #141117;
 
 		/* accented text: spotlight rose */
-		--hot-red: #e48aa9;
-		--hot-red-glow: rgba(228, 138, 169, 0.55);
+		--hot-red: #ff8ab5;
+		--hot-red-glow: rgba(255, 138, 181, 0.55);
 
 		--hud-pink: #ebdfe8;
 		--hud-pink-soft: rgba(235, 223, 232, 0.55);

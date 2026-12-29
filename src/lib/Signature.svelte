@@ -25,9 +25,9 @@
 	>
 		<defs>
 			<linearGradient id="sig-caps-{id}" x1="0" y1="0" x2="1" y2="1">
-				<stop offset="0" style="stop-color: var(--strawberry, #c8203a)" />
-				<stop offset="0.5" style="stop-color: var(--petal-rouge, #d97a9c)" />
-				<stop offset="1" style="stop-color: var(--rose-punch, #8e5a9a)" />
+				<stop offset="0" style="stop-color: var(--strawberry, #ff1f44)" />
+				<stop offset="0.5" style="stop-color: var(--petal-rouge, #ff6fa3)" />
+				<stop offset="1" style="stop-color: var(--rose-punch, #b45cc8)" />
 			</linearGradient>
 		</defs>
 
@@ -84,7 +84,7 @@
 		display: block;
 
 		color: #fbeff3;
-		--accent-ink: var(--signal, #c8203a);
+		--accent-ink: var(--signal, #ff1f44);
 	}
 
 	.layer :global(svg) {
@@ -100,8 +100,8 @@
 	}
 
 	.red {
-		color: var(--signal, #c8203a);
-		--accent-ink: var(--signal, #c8203a);
+		color: var(--signal, #ff1f44);
+		--accent-ink: var(--signal, #ff1f44);
 		mix-blend-mode: screen;
 	}
 
@@ -133,7 +133,7 @@
 
 	.base .caps {
 		filter:
-			drop-shadow(0 0 6px rgba(217, 122, 156, 0.5))
+			drop-shadow(0 0 6px rgba(255, 111, 163, 0.5))
 			drop-shadow(0 0 16px rgba(194, 24, 122, 0.35));
 	}
 
@@ -149,7 +149,7 @@
 		fill: #fff3f7;
 		filter:
 			drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))
-			drop-shadow(0 0 7px rgba(228, 138, 169, 0.85))
+			drop-shadow(0 0 7px rgba(255, 138, 181, 0.85))
 			drop-shadow(0 0 16px rgba(255, 51, 71, 0.5));
 	}
 

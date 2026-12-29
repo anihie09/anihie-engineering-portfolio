@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import MotionBackground from '$lib/MotionBackground.svelte';
+	import RadarTracker from '$lib/RadarTracker.svelte';
 	import SidePanel from '$lib/SidePanel.svelte';
 	import AboutContent from '$lib/AboutContent.svelte';
 	import ProjectIndex from '$lib/ProjectIndex.svelte';
@@ -297,6 +298,10 @@
 		</div>
 
 		<!-- BOTTOM LEFT -->
+
+		<div class="radar-corner">
+			<RadarTracker />
+		</div>
 
 		<div class="bottom-left-data">
 			<div class="bottom-data-title">
@@ -1264,6 +1269,29 @@
 	   BOTTOM LEFT
 	   ===================================================== */
 
+	/* decorative radar, sits above the CORE / 02 readout */
+	.radar-corner {
+		position: absolute;
+		z-index: 20;
+
+		left: 3.3%;
+		bottom: 84px;
+	}
+
+	@media (max-width: 800px) {
+		.radar-corner {
+			bottom: 70px;
+			transform: scale(0.72);
+			transform-origin: left bottom;
+		}
+	}
+
+	@media (max-height: 620px) {
+		.radar-corner {
+			display: none;
+		}
+	}
+
 	.bottom-left-data {
 		position: absolute;
 
@@ -1792,7 +1820,7 @@
 		color: var(--hot-red);
 		text-shadow:
 			0 0 10px var(--hot-red-glow),
-			0 0 24px rgba(228, 138, 169, 0.25),
+			0 0 24px rgba(255, 138, 181, 0.25),
 			0 2px 8px rgba(0, 0, 0, 0.8);
 	}
 
@@ -1924,9 +1952,9 @@
 	.navigation a:focus-visible {
 		background: linear-gradient(
 			100deg,
-			rgba(200, 32, 58, 0.18),
-			rgba(217, 122, 156, 0.12) 60%,
-			rgba(138, 26, 43, 0.06)
+			rgba(255, 31, 68, 0.18),
+			rgba(255, 111, 163, 0.12) 60%,
+			rgba(179, 18, 46, 0.06)
 		);
 	}
 
@@ -1950,8 +1978,8 @@
 		color: var(--blush);
 		background: none;
 		text-shadow:
-			0 0 6px rgba(228, 138, 169, 0.9),
-			0 0 16px rgba(200, 32, 58, 0.55);
+			0 0 6px rgba(255, 138, 181, 0.9),
+			0 0 16px rgba(255, 31, 68, 0.55);
 	}
 
 	.navigation a:hover .label,
@@ -1981,8 +2009,8 @@
 	.navigation a:focus-visible .sym-star {
 		fill: var(--hot-red);
 		filter:
-			drop-shadow(0 0 4px rgba(228, 138, 169, 1))
-			drop-shadow(0 0 10px rgba(138, 26, 43, 0.7));
+			drop-shadow(0 0 4px rgba(255, 138, 181, 1))
+			drop-shadow(0 0 10px rgba(179, 18, 46, 0.7));
 	}
 
 	@media (prefers-reduced-motion: reduce) {

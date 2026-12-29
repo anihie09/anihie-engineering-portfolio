@@ -164,7 +164,7 @@
 		stroke-width: 1.6;
 		stroke-dasharray: 70 930;
 
-		filter: drop-shadow(0 0 3px rgba(200, 32, 58, 0.7));
+		filter: drop-shadow(0 0 3px rgba(255, 31, 68, 0.7));
 
 		animation: orbit 9s linear infinite;
 	}

@@ -144,7 +144,7 @@
 			const w = scope.width,
 				h = scope.height;
 			sctx.clearRect(0, 0, w, h);
-			sctx.strokeStyle = 'rgba(217, 122, 156, 0.14)';
+			sctx.strokeStyle = 'rgba(255, 111, 163, 0.14)';
 			sctx.lineWidth = 1;
 			for (let k = 1; k < 8; k++) {
 				sctx.beginPath();
@@ -169,7 +169,7 @@
 				if (x === 0) sctx.moveTo(x, py);
 				else sctx.lineTo(x, py);
 			}
-			sctx.strokeStyle = lock > 0.5 ? '#d97a9c' : '#8a1a2b';
+			sctx.strokeStyle = lock > 0.5 ? '#ff6fa3' : '#b3122e';
 			sctx.lineWidth = Math.max(1.5, w / 260);
 			sctx.shadowColor = sctx.strokeStyle;
 			sctx.shadowBlur = 8;
@@ -198,7 +198,7 @@
 			tctx.clearRect(0, 0, w, h);
 			if (amount <= 0) return;
 			const n = Math.round(4 + amount * 22);
-			const cols = ['217, 122, 156', '138, 26, 43', '200, 32, 58', '239, 226, 236'];
+			const cols = ['255, 111, 163', '179, 18, 46', '255, 31, 68', '255, 230, 242'];
 			for (let k = 0; k < n; k++) {
 				const by = Math.random() * h;
 				const bh = 1 + Math.random() * (Math.random() < 0.2 ? 26 : 5);
@@ -383,12 +383,12 @@
 
 <style>
 	.loading-screen {
-		--k-pink: #d97a9c;
-		--k-hot: #d97a9c;
-		--k-orange: #8a1a2b;
-		--k-crimson: #c8203a;
-		--k-blush: #e5cfe0;
-		--k-pale: #efe2ec;
+		--k-pink: #ff6fa3;
+		--k-hot: #ff6fa3;
+		--k-orange: #b3122e;
+		--k-crimson: #ff1f44;
+		--k-blush: #ffd6ec;
+		--k-pale: #ffe6f2;
 
 		position: fixed;
 		inset: 0;
@@ -419,8 +419,8 @@
 	/* colour split on everything while a burst runs */
 	.inner.burst {
 		text-shadow:
-			-2px 0 rgba(138, 26, 43, 0.85),
-			2px 0 rgba(217, 122, 156, 0.85);
+			-2px 0 rgba(179, 18, 46, 0.85),
+			2px 0 rgba(255, 111, 163, 0.85);
 		filter: saturate(1.4) contrast(1.1);
 	}
 
@@ -453,7 +453,7 @@
 		justify-content: space-between;
 		align-items: center;
 		padding-bottom: 10px;
-		border-bottom: 1px solid rgba(217, 122, 156, 0.25);
+		border-bottom: 1px solid rgba(255, 111, 163, 0.25);
 		font-size: 11px;
 		letter-spacing: 0.18em;
 	}
@@ -553,12 +553,12 @@
 
 	.st-ok {
 		color: var(--k-pink);
-		text-shadow: 0 0 8px rgba(217, 122, 156, 0.6);
+		text-shadow: 0 0 8px rgba(255, 111, 163, 0.6);
 	}
 
 	.st-warn {
 		color: var(--k-orange);
-		text-shadow: 0 0 8px rgba(138, 26, 43, 0.6);
+		text-shadow: 0 0 8px rgba(179, 18, 46, 0.6);
 	}
 
 	.st-x {
@@ -579,7 +579,7 @@
 
 	.line.pale .tx {
 		color: var(--k-pale);
-		text-shadow: 0 0 10px rgba(217, 122, 156, 0.7);
+		text-shadow: 0 0 10px rgba(255, 111, 163, 0.7);
 	}
 
 	.caret {
@@ -594,9 +594,9 @@
 	}
 
 	.box {
-		border: 1px solid rgba(217, 122, 156, 0.22);
+		border: 1px solid rgba(255, 111, 163, 0.22);
 		padding: 10px 12px 12px;
-		background: rgba(217, 122, 156, 0.025);
+		background: rgba(255, 111, 163, 0.025);
 		position: relative;
 	}
 
@@ -666,7 +666,7 @@
 
 	.cell.a {
 		background: var(--k-pink);
-		box-shadow: 0 0 6px rgba(217, 122, 156, 0.5);
+		box-shadow: 0 0 6px rgba(255, 111, 163, 0.5);
 	}
 
 	.cell.b {
@@ -720,7 +720,7 @@
 
 	.logo-wrap.on .main {
 		animation: logo-in 0.85s steps(1, end) both;
-		filter: drop-shadow(0 0 18px rgba(217, 122, 156, 0.45));
+		filter: drop-shadow(0 0 18px rgba(255, 111, 163, 0.45));
 	}
 
 	/* colour-split copies: red and pink slices that jump, then settle
@@ -731,11 +731,11 @@
 	}
 
 	.c1 {
-		filter: grayscale(1) brightness(0.5) sepia(1) saturate(9) hue-rotate(-46deg); /* red */
+		filter: grayscale(1) brightness(0.6) sepia(1) saturate(10) hue-rotate(-44deg); /* red */
 	}
 
 	.c2 {
-		filter: grayscale(1) brightness(0.68) sepia(1) saturate(6) hue-rotate(-80deg); /* pink */
+		filter: grayscale(1) brightness(0.8) sepia(1) saturate(7) hue-rotate(-80deg); /* pink */
 	}
 
 	.logo-wrap.on .c1 {
@@ -763,7 +763,7 @@
 		font-size: 11px;
 		letter-spacing: 0.32em;
 		color: var(--k-pink);
-		text-shadow: 0 0 10px rgba(217, 122, 156, 0.6);
+		text-shadow: 0 0 10px rgba(255, 111, 163, 0.6);
 		opacity: 0;
 	}
 
@@ -782,7 +782,7 @@
 		align-items: center;
 		gap: 18px;
 		padding-top: 12px;
-		border-top: 1px solid rgba(217, 122, 156, 0.25);
+		border-top: 1px solid rgba(255, 111, 163, 0.25);
 		font-size: 11px;
 		letter-spacing: 0.18em;
 	}
@@ -811,7 +811,7 @@
 
 	.blocks span.on {
 		background: linear-gradient(90deg, var(--k-crimson), var(--k-pink));
-		box-shadow: 0 0 6px rgba(217, 122, 156, 0.5);
+		box-shadow: 0 0 6px rgba(255, 111, 163, 0.5);
 	}
 
 	.blocks span.on:nth-child(7n + 4) {
@@ -841,7 +841,7 @@
 		left: 0;
 		right: 0;
 		height: 140px;
-		background: linear-gradient(to bottom, transparent, rgba(217, 122, 156, 0.06), transparent);
+		background: linear-gradient(to bottom, transparent, rgba(255, 111, 163, 0.06), transparent);
 		animation: scan 2.6s linear infinite;
 	}
 

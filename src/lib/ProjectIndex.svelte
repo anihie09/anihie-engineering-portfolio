@@ -436,9 +436,9 @@
 	.item.active {
 		background: linear-gradient(
 			100deg,
-			rgba(200, 32, 58, 0.18),
-			rgba(217, 122, 156, 0.1) 60%,
-			rgba(138, 26, 43, 0.05)
+			rgba(255, 31, 68, 0.18),
+			rgba(255, 111, 163, 0.1) 60%,
+			rgba(179, 18, 46, 0.05)
 		);
 	}
 
@@ -483,8 +483,8 @@
 	.item.active .item-title {
 		color: var(--blush);
 		text-shadow:
-			0 0 6px rgba(228, 138, 169, 0.9),
-			0 0 16px rgba(200, 32, 58, 0.5);
+			0 0 6px rgba(255, 138, 181, 0.9),
+			0 0 16px rgba(255, 31, 68, 0.5);
 	}
 
 	.item-meta {
@@ -609,11 +609,11 @@
 		height: 68px;
 
 		border-radius: 50%;
-		background: rgba(200, 32, 58, 0.25);
+		background: rgba(255, 31, 68, 0.25);
 		border: 1.5px solid var(--blush);
 		box-shadow:
-			0 0 18px rgba(228, 138, 169, 0.7),
-			inset 0 0 14px rgba(217, 122, 156, 0.4);
+			0 0 18px rgba(255, 138, 181, 0.7),
+			inset 0 0 14px rgba(255, 111, 163, 0.4);
 
 		transform: translate(-50%, -50%);
 		transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -645,7 +645,7 @@
 		white-space: nowrap;
 
 		color: var(--blush);
-		text-shadow: 0 0 8px rgba(228, 138, 169, 0.8);
+		text-shadow: 0 0 8px rgba(255, 138, 181, 0.8);
 	}
 
 	/* placeholder until media is added */
@@ -662,8 +662,8 @@
 		background:
 			linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
 			linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
-			radial-gradient(ellipse at 30% 70%, rgba(200, 32, 58, 0.35), transparent 60%),
-			radial-gradient(ellipse at 75% 25%, rgba(217, 122, 156, 0.28), transparent 55%),
+			radial-gradient(ellipse at 30% 70%, rgba(255, 31, 68, 0.35), transparent 60%),
+			radial-gradient(ellipse at 75% 25%, rgba(255, 111, 163, 0.28), transparent 55%),
 			linear-gradient(160deg, #2a1d27, #141117);
 	}
 
@@ -676,7 +676,7 @@
 
 		color: transparent;
 		-webkit-text-stroke: 1.5px var(--blush);
-		text-shadow: 0 0 22px rgba(228, 138, 169, 0.55);
+		text-shadow: 0 0 22px rgba(255, 138, 181, 0.55);
 	}
 
 	.ph-note {
@@ -739,7 +739,7 @@
 
 	.thumb.on {
 		border-color: var(--petal-rouge);
-		box-shadow: 0 0 10px rgba(217, 122, 156, 0.55);
+		box-shadow: 0 0 10px rgba(255, 111, 163, 0.55);
 	}
 
 	.thumb-play {
@@ -751,7 +751,7 @@
 
 		font-size: 0.8rem;
 		color: var(--blush);
-		text-shadow: 0 0 6px rgba(228, 138, 169, 0.9);
+		text-shadow: 0 0 6px rgba(255, 138, 181, 0.9);
 	}
 
 	/* ---------- info ---------- */
@@ -870,8 +870,8 @@
 	.p-tags li {
 		padding: 4px 10px;
 
-		border: 1px solid rgba(228, 138, 169, 0.5);
-		background: rgba(217, 122, 156, 0.08);
+		border: 1px solid rgba(255, 138, 181, 0.5);
+		background: rgba(255, 111, 163, 0.08);
 
 		font-size: 0.58rem;
 		letter-spacing: 0.12em;

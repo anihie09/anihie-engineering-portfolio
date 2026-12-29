@@ -11,7 +11,7 @@
 		return x - Math.floor(x);
 	}
 
-	const colors = ['var(--ember, #8a1a2b)', 'var(--strawberry, #c8203a)', 'var(--petal-rouge, #d97a9c)', '#bd7b8d'];
+	const colors = ['var(--ember, #b3122e)', 'var(--strawberry, #ff1f44)', 'var(--petal-rouge, #ff6fa3)', '#ff7f9e'];
 
 	const embers = $derived(Array.from({ length: count }, (_, i) => ({
 		left: rand(i, 1) * 100,

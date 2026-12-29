@@ -389,12 +389,12 @@
 
 		border-radius: 12px;
 
-		background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 40%, rgba(228, 138, 169, 0.06));
+		background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 40%, rgba(255, 138, 181, 0.06));
 		border: 1px solid rgba(255, 120, 170, 0.45);
 
 		box-shadow:
 			inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-			inset 0 0 18px rgba(228, 138, 169, 0.12),
+			inset 0 0 18px rgba(255, 138, 181, 0.12),
 			0 18px 40px rgba(0, 0, 0, 0.55);
 
 		-webkit-backdrop-filter: blur(2px);
@@ -464,7 +464,7 @@
 		background:
 			repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 12px),
 			repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 12px),
-			radial-gradient(ellipse 90% 60% at 50% 48%, rgba(217, 122, 156, 0.16), transparent 70%),
+			radial-gradient(ellipse 90% 60% at 50% 48%, rgba(255, 111, 163, 0.16), transparent 70%),
 			linear-gradient(170deg, #17101a, #0b0809 70%);
 
 		color: rgba(255, 255, 255, 0.7);
@@ -666,7 +666,7 @@
 		align-items: center;
 		justify-content: center;
 
-		background: linear-gradient(180deg, #c8203a, #d97a9c 70%, #e48aa9);
+		background: linear-gradient(180deg, #ff1f44, #ff6fa3 70%, #ff8ab5);
 	}
 
 	.ci-band span {

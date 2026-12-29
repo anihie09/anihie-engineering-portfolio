@@ -114,7 +114,7 @@
 		inset: 0;
 
 		background:
-			radial-gradient(circle at 50% 50%, rgba(217, 122, 156, 0.16), transparent 45%),
+			radial-gradient(circle at 50% 50%, rgba(255, 111, 163, 0.16), transparent 45%),
 			radial-gradient(circle at 50% 50%, rgba(194, 24, 122, 0.1), transparent 70%);
 	}
 
@@ -158,11 +158,11 @@
 
 	.bar {
 		fill: none;
-		stroke: var(--petal-rouge, #d97a9c);
+		stroke: var(--petal-rouge, #ff6fa3);
 		stroke-width: 2;
 		stroke-linecap: round;
 
-		filter: drop-shadow(0 0 6px rgba(217, 122, 156, 0.8));
+		filter: drop-shadow(0 0 6px rgba(255, 111, 163, 0.8));
 		transition: stroke-dashoffset 120ms linear;
 	}
 
@@ -197,7 +197,7 @@
 	.pct {
 		font-size: 0.75rem;
 		letter-spacing: 0.2em;
-		color: var(--hot-red, #e48aa9);
+		color: var(--hot-red, #ff8ab5);
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -210,11 +210,11 @@
 		width: 10px;
 		height: 10px;
 
-		border: 2px solid var(--petal-rouge, #d97a9c);
+		border: 2px solid var(--petal-rouge, #ff6fa3);
 		border-radius: 50%;
 
 		box-shadow:
-			0 0 18px rgba(217, 122, 156, 0.9),
+			0 0 18px rgba(255, 111, 163, 0.9),
 			inset 0 0 18px rgba(194, 24, 122, 0.6);
 
 		transform: translate(-50%, -50%) scale(0);
